@@ -83,27 +83,9 @@ if (!(Test-Path .env) -and !(Test-Path .env.local)) {
 
 ## Публикация на GitHub
 
-### Перед первым деплоем на Vercel
+### Как подключены стили и фотографии
 
-В текущем `app.py` локальный сервер подключает каталог `public/` через `app.mount()`, а функция `page()` читает время изменения `styles.css` с диска. [На Vercel файлы из public раздаёт сама платформа](https://vercel.com/docs/frameworks/backend/fastapi). Чтобы разделить эти режимы, перед публикацией внесите две правки в `app.py`.
-
-1. В конце файла оберните существующую строку `app.mount(...)` условием. Оставьте её на уровне модуля, перед блоком `if __name__ == "__main__":`.
-
-   ```python
-   if os.getenv("VERCEL") != "1":
-       app.mount("/", StaticFiles(directory=str(ROOT / "public"), html=False), name="public")
-   ```
-
-2. Внутри `page()` замените строку присваивания `context["styles_version"]` следующим блоком, сохранив отступ внутри функции. На Vercel версия стилей будет зависеть от коммита, локально — от времени изменения файла.
-
-   ```python
-   if os.getenv("VERCEL") == "1":
-       context["styles_version"] = os.getenv("VERCEL_GIT_COMMIT_SHA", "1")
-   else:
-       context["styles_version"] = (ROOT / "public" / "styles.css").stat().st_mtime_ns
-   ```
-
-Эти примеры используют [системные переменные Vercel](https://vercel.com/docs/environment-variables/system-environment-variables). При импорте проекта оставьте включённой настройку **Automatically expose System Environment Variables**.
+Локально FastAPI раздаёт файлы из `public/`. В [окружении Vercel](https://vercel.com/docs/frameworks/backend/fastapi) их раздаёт сама платформа, поэтому Python-функции достаточно кода и шаблонов. В адрес стилей локально добавляется время изменения файла, на сервере — [идентификатор коммита или деплоя](https://vercel.com/docs/environment-variables/system-environment-variables). Оба режима уже настроены в `app.py`.
 
 ### Отправка проекта
 

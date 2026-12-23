@@ -1,4 +1,9 @@
+import os
+import runpy
+import shutil
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 import httpx
@@ -62,6 +67,21 @@ class TrainingPlanTests(unittest.TestCase):
 
 
 class WebPageTests(unittest.TestCase):
+    @patch.dict(os.environ, {"VERCEL": "1", "VERCEL_GIT_COMMIT_SHA": "abc123"})
+    def test_vercel_starts_without_public_directory(self):
+        root = Path(__file__).resolve().parent
+        with tempfile.TemporaryDirectory() as folder:
+            bundle = Path(folder)
+            shutil.copy(root / "app.py", bundle)
+            shutil.copytree(root / "templates", bundle / "templates")
+            server = runpy.run_path(str(bundle / "app.py"))["app"]
+            with TestClient(server) as client:
+                self.assertEqual(client.get("/health").status_code, 200)
+                login = client.get("/")
+                self.assertEqual(login.status_code, 200)
+                self.assertIn('href="/styles.css?v=abc123"', login.text)
+                self.assertEqual(client.get("/reset-password").status_code, 200)
+
     def test_login_and_reset_pages_render(self):
         client = TestClient(app)
         login = client.get("/")

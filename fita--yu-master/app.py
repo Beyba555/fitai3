@@ -21,6 +21,9 @@ from starlette.middleware.sessions import SessionMiddleware
 ROOT = Path(__file__).resolve().parent
 load_dotenv(ROOT / ".env")
 load_dotenv(ROOT / ".env.local", override=False)
+# На Vercel каталог public обслуживает CDN. Внутри функции его может не быть.
+PUBLIC_DIR = ROOT / "public"
+SERVE_LOCAL_ASSETS = os.getenv("VERCEL") != "1" and PUBLIC_DIR.is_dir()
 SUPABASE_URL = os.getenv("SUPABASE_URL", "")
 SUPABASE_KEY = os.getenv("SUPABASE_ANON_KEY", "")
 SESSION_SECRET = os.getenv("SESSION_SECRET") or secrets.token_urlsafe(32)
@@ -241,8 +244,11 @@ def localize_sessions(sessions: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 
 def page(request: Request, name: str, **context: Any) -> HTMLResponse:
-    # После правки CSS браузер запросит файл по новому адресу.
-    context["styles_version"] = (ROOT / "public" / "styles.css").stat().st_mtime_ns
+    # Локально стили обновляются при сохранении файла, на Vercel — при деплое.
+    if SERVE_LOCAL_ASSETS:
+        context["styles_version"] = (PUBLIC_DIR / "styles.css").stat().st_mtime_ns
+    else:
+        context["styles_version"] = os.getenv("VERCEL_GIT_COMMIT_SHA") or os.getenv("VERCEL_DEPLOYMENT_ID") or "1"
     context["user"] = request.session.get("user")
     context["notice"] = request.session.pop("notice", None)
     return templates.TemplateResponse(request, name, context)
@@ -513,7 +519,8 @@ def health():
     return {"status": "ok", "supabase_configured": configured()}
 
 
-app.mount("/", StaticFiles(directory=str(ROOT / "public"), html=False), name="public")
+if SERVE_LOCAL_ASSETS:
+    app.mount("/", StaticFiles(directory=str(PUBLIC_DIR)), name="public")
 
 
 if __name__ == "__main__":
