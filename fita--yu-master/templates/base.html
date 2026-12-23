@@ -1,0 +1,54 @@
+{% from "icons.html" import brand, icon %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f7f3">
+  <title>{% block title %}FitAI — твой план движения{% endblock %}</title>
+  <link rel="icon" href="/fitai.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v={{ styles_version }}">
+</head>
+<body class="{% block body_class %}workspace{% endblock %}">
+  {# Главное меню появляется после входа. На телефоне оно занимает одну строку. #}
+  {% if user %}
+    <header class="topbar">
+      <div class="topbar-inner">
+        {{ brand() }}
+
+        <nav class="main-nav" aria-label="Разделы FitAI">
+          {% for url, symbol, label in [
+            ('/', 'plan', 'Мой план'),
+            ('/questionnaire', 'form', 'Анкета'),
+            ('/workouts', 'dumbbell', 'Тренировки'),
+            ('/progress', 'progress', 'Прогресс')
+          ] %}
+            <a href="{{ url }}" {% if request.url.path == url %}aria-current="page"{% endif %}>
+              {{ icon(symbol) }}
+              {{ label }}
+            </a>
+          {% endfor %}
+        </nav>
+
+        <div class="account">
+          <span class="avatar" aria-hidden="true">{{ (user.email or 'F')[0]|upper }}</span>
+          <span class="account-email" title="{{ user.email }}">{{ user.email }}</span>
+          <form action="/logout" method="post">
+            <button class="logout" type="submit" aria-label="Выйти из аккаунта" title="Выйти">
+              {{ icon('exit') }}<span>Выйти</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </header>
+  {% endif %}
+
+  <main class="page-shell">
+    {% if notice and user %}
+      <div class="notice" role="status">{{ notice }}</div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block content %}
+  <div class="auth-layout">
+    {# Переключатели меняют фотографию и подпись через CSS. #}
+    <aside class="showcase" aria-label="Возможности FitAI">
+      {{ brand() }}
+      <div class="slides" role="radiogroup" aria-label="Фотографии тренировок">
+        {% for photo, title, accent, caption in [
+          ('strength', 'Твой ритм.', 'Твой план.', 'Персональные тренировки с учётом твоей цели, опыта и инвентаря.'),
+          ('training', 'Дома или', 'в зале.', 'Выбери доступный инвентарь, а мы подберём упражнения для твоих занятий.'),
+          ('progress', 'Шаг за', 'шагом.', 'Отмечай тренировки и следи за прогрессом в течение четырёх недель.')
+        ] %}
+          <input
+            class="slide-control"
+            type="radio"
+            name="slide"
+            aria-label="{{ title }} {{ accent }}"
+            {% if loop.first %}checked{% endif %}
+          >
+          <div class="slide slide-{{ photo }}">
+            <img
+              src="/images/fitai-{{ photo }}.webp"
+              alt=""
+              fetchpriority="{{ 'high' if loop.first else 'low' }}"
+            >
+            <div class="slide-copy">
+              <p class="slide-title">{{ title }}<br><em>{{ accent }}</em></p>
+              <p class="slide-caption">{{ caption }}</p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </aside>
+
+    <section class="auth-panel">
+      <div class="form-card">
+        {% if notice and not user %}
+          <div class="notice" role="status">{{ notice }}</div>
+        {% endif %}
+        {% block form %}{% endblock %}
+      </div>
+    </section>
+  </div>
+{% endblock %}

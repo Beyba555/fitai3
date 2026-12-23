@@ -1,0 +1,36 @@
+{% extends "auth_base.html" %}
+{% block title %}Новый пароль · FitAI{% endblock %}
+
+{% block form %}
+  <div class="eyebrow">Восстановление доступа</div>
+  <h1>Новый пароль</h1>
+  <p class="muted">Придумай пароль от 8 символов и повтори его для проверки.</p>
+
+  {% if error %}
+    <div class="notice" role="alert">{{ error }}</div>
+  {% endif %}
+
+  <form action="/reset-password" method="post" class="stack-form">
+    <label>
+      Введите новый пароль
+      <span class="input-box">
+        {{ icon("lock") }}
+        <input type="password" name="password" minlength="8" autocomplete="new-password" required>
+      </span>
+    </label>
+    <label>
+      Повторите новый пароль
+      <span class="input-box">
+        {{ icon("lock") }}
+        <input type="password" name="repeat_password" minlength="8" autocomplete="new-password" required>
+      </span>
+    </label>
+    <button class="button primary" type="submit">
+      Сохранить новый пароль {{ icon("arrow") }}
+    </button>
+  </form>
+
+  <div class="form-links">
+    <a href="/forgot-password">Запросить новую ссылку</a>
+  </div>
+{% endblock %}

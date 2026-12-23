@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% from "shared.html" import history, exercise_count %}
+{% block title %}Моя программа · FitAI{% endblock %}
+
+{% block content %}
+  {% if program %}
+    <div class="section-head">
+      <h1>Мой план</h1>
+      <a class="button outline" href="/questionnaire">{{ icon('edit') }} Изменить анкету</a>
+    </div>
+
+    {# Обложка программы. Краткое название и описание приходят с сервера. #}
+    <section class="banner plan-banner">
+      <div class="banner-copy">
+        <div class="eyebrow">Активная программа</div>
+        <h2>{{ program.title }}</h2>
+        <p>{{ program.summary }}</p>
+        <a class="button primary" href="/workouts">{{ icon("calendar") }} Расписание</a>
+      </div>
+      <div class="banner-photo photo-training">
+        <img src="/images/fitai-training.webp" alt="" width="1536" height="1024">
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>Тренировки недели</h2>
+      <a class="text-link" href="/workouts">Все занятия {{ icon("arrow") }}</a>
+    </div>
+
+    <div class="sessions-grid">
+      {% for session in program.sessions %}
+        <article class="session-card surface">
+          <header>
+            <span class="session-index">0{{ loop.index }}</span>
+            <div>
+              <h3>{{ session.title }}</h3>
+              <span>{{ exercise_count(session.exercises) }}</span>
+            </div>
+          </header>
+
+          <ul class="exercise-list">
+            {% for exercise in session.exercises %}
+              <li>
+                <div class="exercise-title">
+                  <b>{{ exercise.name }}</b>
+                  <span class="dose">{{ exercise.sets }} × {{ exercise.reps }}</span>
+                </div>
+                <small>{{ exercise.focus }}</small>
+                {% if exercise.description %}
+                  <p>{{ exercise.description }}</p>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+
+          {% if session.exercises %}
+            <footer class="session-foot">
+              Отдых между подходами <b>{{ session.exercises[0].rest }} сек</b>
+            </footer>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    {# До первой тренировки предлагаем создать программу. #}
+    <section class="banner plan-banner">
+      <div class="banner-copy">
+        <div class="eyebrow">Мой план</div>
+        <h1>Соберём твою программу</h1>
+        <p>Расскажи о цели, опыте и доступном инвентаре. FitAI подберёт упражнения и составит расписание на четыре недели.</p>
+        <a class="button primary" href="/questionnaire">Заполнить анкету {{ icon("arrow") }}</a>
+      </div>
+      <div class="banner-photo photo-mobility">
+        <img src="/images/fitai-mobility.webp" alt="" width="1536" height="1024">
+      </div>
+    </section>
+  {% endif %}
+
+  {% if workouts %}
+    <div class="section-head">
+      <h2>Расписание</h2>
+      <a href="/workouts" class="text-link">Открыть все {{ icon("arrow") }}</a>
+    </div>
+    {{ history(workouts, can_complete=true) }}
+  {% endif %}
+{% endblock %}

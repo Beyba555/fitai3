@@ -1,0 +1,1456 @@
+/* 1. Локальный шрифт и палитра всего сайта */
+@font-face {
+  font-family: Manrope;
+  src: url("/fonts/manrope-cyrillic.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: Manrope;
+  src: url("/fonts/manrope-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --ink: #17241b;
+  --muted: #59685f;
+  --accent: #c0f650;
+  --green: #276445;
+  --forest: #173827;
+  --paper: #f4f6f1;
+  --mint: #edf5e5;
+  --line: #dfe6dc;
+  --radius: 24px;
+  --content: 1180px;
+  --gutter: clamp(16px, 4vw, 64px);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 16px/1.55 Manrope, system-ui, sans-serif;
+}
+
+h1, h2, h3, p, figure, ul {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  letter-spacing: -.045em;
+  line-height: 1.13;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  font-size: clamp(32px, 4vw, 54px);
+  font-weight: 800;
+}
+
+h2 {
+  font-size: clamp(22px, 2.2vw, 30px);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+input, select, button {
+  color: inherit;
+  font: inherit;
+}
+
+button, summary, select, input:is([type="radio"], [type="checkbox"]) {
+  cursor: pointer;
+}
+
+button {
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 3px solid #588036;
+  outline-offset: 4px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.icon {
+  flex: none;
+  width: 1.3em;
+  height: 1.3em;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 30px;
+  letter-spacing: -.065em;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.brand svg {
+  width: 1.23em;
+  height: 1em;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+
+/* Три наклонные полоски перед заголовком */
+.eyebrow::before {
+  content: "";
+  width: 20px;
+  height: 14px;
+  margin-inline: 3px;
+  transform: skew(-24deg);
+  background: repeating-linear-gradient(90deg, #92ca2c 0 5px, transparent 5px 8px);
+}
+
+.notice {
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  background: var(--mint);
+  border: 1px solid #c7dbba;
+  border-radius: 14px;
+}
+
+.notice[role="alert"] {
+  margin-block: 18px;
+  background: #fff6e3;
+  border-color: #eddab4;
+  color: #6b490d;
+}
+
+.button, .mini-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 12px 21px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.35;
+  transition: background .18s, transform .18s;
+}
+
+.primary {
+  background: var(--accent);
+  color: #172210;
+}
+
+.primary:hover {
+  background: #b1eb39;
+  transform: translateY(-1px);
+}
+
+.outline, .mini-action {
+  background: white;
+  border: 1px solid var(--line);
+}
+
+.outline:hover, .mini-action:hover {
+  background: var(--mint);
+}
+
+/* 2. Вход, регистрация и восстановление пароля */
+.auth-page {
+  background: #fcfdf9;
+}
+
+.auth-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 18px;
+}
+
+.showcase {
+  --inset: clamp(30px, 4vw, 76px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 590px;
+  border-radius: 32px;
+  background: #17291b;
+  color: white;
+}
+
+.showcase .brand {
+  position: absolute;
+  top: 36px;
+  left: var(--inset);
+  z-index: 2;
+  font-size: 36px;
+}
+
+.showcase .brand svg {
+  color: var(--accent);
+}
+
+.slides {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: end;
+  padding: 0 var(--inset) 28px;
+}
+
+/* Снимок заполняет отведённое место и не влияет на размеры колонок. */
+.slide, .slide img, .slide::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.slide {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+
+.slide img {
+  object-fit: cover;
+  object-position: 65% 30%;
+}
+
+.slide-training img {
+  object-position: 78% top;
+}
+
+.slide-progress img {
+  object-position: 24% top;
+  transform: scaleX(-1);
+}
+
+.slide::after {
+  content: "";
+  background:
+    linear-gradient(145deg, #07180ed6, transparent 38%),
+    linear-gradient(0deg, #07170ff2, #08170d9c 29%, transparent 63%);
+}
+
+.slide-copy {
+  position: absolute;
+  z-index: 1;
+  left: var(--inset);
+  right: var(--inset);
+  bottom: 108px;
+}
+
+.slide-title {
+  font-size: clamp(42px, min(5.8vw, 11vh), 100px);
+  font-weight: 800;
+  letter-spacing: -.05em;
+  word-spacing: .03em;
+  line-height: 1.02;
+}
+
+.slide-title em {
+  display: inline-block;
+  color: var(--accent);
+  font-style: normal;
+  transform: skew(-9deg);
+}
+
+.slide-caption {
+  margin-top: 22px;
+  max-width: 415px;
+  font-size: clamp(16px, 1.25vw, 20px);
+  color: #f2f6f2;
+}
+
+.slide-control {
+  position: relative;
+  z-index: 2;
+  appearance: none;
+  margin: 0;
+  width: 48px;
+  height: 44px;
+  padding: 20px 4px;
+  background: #ffffff66;
+  background-clip: content-box;
+  border: none;
+  border-radius: 0;
+}
+
+.slide-control:checked {
+  background-color: var(--accent);
+}
+
+.slide-control:focus-visible {
+  outline-color: white;
+}
+
+.slide-control:checked + .slide {
+  visibility: visible;
+  opacity: 1;
+}
+
+.auth-panel {
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  padding: 52px clamp(32px, 5vw, 88px);
+}
+
+.form-card {
+  width: min(100%, 430px);
+  min-width: 0;
+}
+
+.form-card h1 {
+  font-size: clamp(32px, 3.18vw, 46px);
+  letter-spacing: -.055em;
+}
+
+.form-card .muted {
+  margin-top: 12px;
+}
+
+.stack-form {
+  display: grid;
+  gap: 22px;
+  margin-top: 36px;
+}
+
+.stack-form label, .label-row, .field-grid label, .wide-label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.label-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  justify-content: space-between;
+}
+
+.form-card a {
+  font-weight: 800;
+  color: var(--green);
+  text-underline-offset: 4px;
+}
+
+.form-card a:hover, .form-links a {
+  text-decoration: underline;
+}
+
+.input-box {
+  position: relative;
+  display: block;
+  margin-top: 8px;
+}
+
+.input-box .icon {
+  position: absolute;
+  left: 17px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #69766b;
+  pointer-events: none;
+  width: 20px;
+  height: 20px;
+}
+
+.input-box input, .field-grid input, select {
+  width: 100%;
+  min-width: 0;
+  height: 52px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1px solid #d1dacf;
+  background: white;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.input-box input {
+  height: 56px;
+  padding-left: 50px;
+}
+
+.input-box input:focus, .field-grid input:focus, select:focus {
+  outline: none;
+  border-color: #538346;
+  box-shadow: 0 0 0 4px #94b96e30;
+}
+
+.stack-form .button {
+  margin-top: 6px;
+  min-height: 56px;
+  font-size: 17px;
+}
+
+.form-links {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.form-links a {
+  display: inline-block;
+  margin-left: 3px;
+}
+
+/* 3. Личный кабинет — шапка, меню и общая ширина страниц */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar-inner, .workspace .page-shell {
+  width: min(calc(100% - 2 * var(--gutter)), var(--content));
+  margin-inline: auto;
+}
+
+.topbar-inner, .main-nav, .account, .logout, .main-nav a, .text-link {
+  display: flex;
+  align-items: center;
+}
+
+.topbar-inner {
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 80px;
+}
+
+.topbar .brand svg {
+  color: var(--green);
+}
+
+.main-nav {
+  gap: 4px;
+}
+
+.main-nav a, .logout {
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+  border-radius: 12px;
+  transition: background .18s;
+}
+
+.main-nav a:hover, .logout:hover {
+  background: var(--paper);
+}
+
+.main-nav a[aria-current] {
+  background: var(--forest);
+  color: white;
+}
+
+.main-nav a[aria-current] .icon {
+  color: var(--accent);
+}
+
+.account {
+  min-width: 0;
+  gap: 10px;
+}
+
+.avatar, .history-icon, .session-index {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: var(--mint);
+  color: var(--forest);
+  border-radius: 50%;
+  font-weight: 800;
+}
+
+.account-email {
+  max-width: clamp(100px, 12vw, 170px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.logout {
+  padding-inline: 10px;
+}
+
+.logout span {
+  display: none;
+}
+
+.workspace .page-shell {
+  padding-block: 32px max(64px, env(safe-area-inset-bottom));
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 36px 0 18px;
+}
+
+.section-head:first-child, .notice + .section-head {
+  margin-top: 0;
+}
+
+.section-head h1 {
+  font-size: clamp(30px, 4vw, 46px);
+}
+
+.text-link {
+  gap: 8px;
+  color: var(--green);
+  font-size: 15px;
+  font-weight: 800;
+  min-height: 44px;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.surface, .questionnaire fieldset {
+  min-width: 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: white;
+  box-shadow: 0 5px 20px #19361a04;
+}
+
+/* 4. Обложки страниц. Высоту задают текст и контейнер, а не размер файла. */
+.banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  min-height: 260px;
+  margin-bottom: 28px;
+  background: var(--forest);
+  color: white;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.banner-copy {
+  align-self: center;
+  padding: clamp(28px, 3.5vw, 50px);
+}
+
+.banner .eyebrow {
+  color: var(--accent);
+}
+
+.banner .eyebrow::before {
+  background: repeating-linear-gradient(90deg, currentColor 0 5px, transparent 5px 8px);
+}
+
+.banner-copy p {
+  margin-top: 16px;
+  color: #e0ebdf;
+  max-width: 48ch;
+  overflow-wrap: anywhere;
+}
+
+.banner-copy .button {
+  margin-top: 24px;
+}
+
+.banner-photo {
+  position: relative;
+  min-width: 0;
+  background: #254b36;
+}
+
+.banner-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% top;
+}
+
+.photo-progress img {
+  object-position: 32% 13%;
+}
+
+/* Небольшой скос разделяет фотографию и текст. */
+.banner-photo::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 auto 0 -1px;
+  width: 13%;
+  background: var(--forest);
+  clip-path: polygon(0 0, 100% 0, 4% 100%, 0 100%);
+}
+
+.plan-banner h2 {
+  font-size: clamp(30px, 3.2vw, 46px);
+}
+
+/* 5. План недели и техника выполнения */
+.sessions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.session-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(18px, 2vw, 28px);
+}
+
+.session-card header, .session-foot, .exercise-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.session-card header {
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.session-card h3, .workout-card h3 {
+  font-size: 21px;
+  color: var(--ink);
+}
+
+.session-index {
+  background: var(--accent);
+  font-size: 17px;
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+}
+
+.exercise-list, .history, .workout-details ul {
+  list-style: none;
+  padding: 0;
+}
+
+.exercise-list li, .session-foot, .workout-details, .history-row + .history-row {
+  border-top: 1px solid var(--line);
+}
+
+.exercise-list li {
+  padding-block: 18px;
+}
+
+.exercise-title, .session-foot {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 14px;
+}
+
+.exercise-title b {
+  flex: 1 1 190px;
+  overflow-wrap: anywhere;
+}
+
+.dose {
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.exercise-list small, .session-foot, .history-row time {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.exercise-list p, .workout-details p, .empty-state p {
+  margin-top: 8px;
+  color: #45564a;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.session-foot {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.session-foot b {
+  color: var(--ink);
+}
+
+/* 6. Анкета */
+.questionnaire {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.questionnaire fieldset {
+  position: relative;
+  margin: 0;
+  padding: clamp(18px, 2.5vw, 32px);
+}
+
+.questionnaire legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  margin-bottom: 20px;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -.03em;
+}
+
+.questionnaire legend + * {
+  clear: both;
+}
+
+.questionnaire legend span {
+  display: inline-block;
+  color: var(--green);
+  font-size: 16px;
+  margin-right: 10px;
+}
+
+.field-grid, .choice-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.field-grid label, .wide-label {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.wide-label {
+  max-width: 400px;
+  margin-bottom: 20px;
+}
+
+.field-title {
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.choice-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.goals {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.choice, .check-choice, .consent {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.choice, .check-choice {
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  font-weight: 700;
+  transition: background .2s, border-color .2s;
+}
+
+.choice:has(:checked), .check-choice:has(:checked) {
+  border-color: #76a549;
+  background: var(--mint);
+}
+
+.choice:hover, .check-choice:hover {
+  border-color: #7b966c;
+}
+
+.choice small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.questionnaire input:is([type="radio"], [type="checkbox"]) {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  accent-color: var(--green);
+}
+
+.consent {
+  margin-top: 24px;
+  align-items: start;
+  color: #44574c;
+  font-size: 14px;
+}
+
+.questionnaire > .button {
+  justify-self: end;
+  min-height: 54px;
+}
+
+/* 7. Расписание и раскрывающиеся списки упражнений */
+.workouts-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.workouts-list h2 {
+  margin-block: 18px 2px;
+}
+
+.workouts-list h2:first-child {
+  margin-top: 0;
+}
+
+.workout-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px 32px;
+  padding: 22px 26px 12px;
+}
+
+.workout-card time, .status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.workout-details {
+  grid-column: 1 / -1;
+}
+
+.workout-details summary {
+  padding-block: 13px;
+  color: var(--green);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.workout-details ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding-bottom: 12px;
+}
+
+.workout-details li {
+  padding: 18px;
+  background: var(--paper);
+  border-radius: 16px;
+}
+
+.workout-details b {
+  display: block;
+  margin-bottom: 4px;
+  overflow-wrap: anywhere;
+}
+
+.empty-state {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  padding: 32px;
+}
+
+.empty-state > .icon {
+  width: 44px;
+  height: 44px;
+  color: var(--green);
+}
+
+.empty-state .button {
+  margin-left: auto;
+  flex: none;
+}
+
+/* 8. Прогресс и история занятий */
+.progress-overview {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-items: center;
+  gap: 8%;
+  padding: clamp(24px, 3vw, 44px);
+}
+
+.progress-score strong, .progress-stats dd {
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -.05em;
+}
+
+.progress-score strong {
+  display: block;
+  font-size: 54px;
+}
+
+.progress-score span, .progress-stats dt {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 12px;
+  border: none;
+  border-radius: 12px;
+  margin-top: 16px;
+  background: #e7ecdf;
+  accent-color: var(--green);
+  overflow: hidden;
+}
+
+progress::-webkit-progress-bar {
+  background: #e7ecdf;
+}
+
+progress::-webkit-progress-value {
+  background: var(--green);
+  border-radius: 12px;
+}
+
+progress::-moz-progress-bar {
+  background: var(--green);
+}
+
+.progress-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  text-align: center;
+  margin: 0;
+}
+
+.progress-stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 6px;
+  border-left: 1px solid var(--line);
+}
+
+.progress-stats dd {
+  margin: 0;
+  font-size: 36px;
+}
+
+.history {
+  padding-inline: 24px;
+}
+
+.history-row {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto minmax(0, 1fr) auto 120px;
+  gap: 14px;
+  padding-block: 16px;
+}
+
+.history-row b {
+  overflow-wrap: anywhere;
+}
+
+.history-row form, .status {
+  justify-self: end;
+}
+
+.history-icon {
+  background: var(--paper);
+  color: var(--muted);
+}
+
+.status {
+  font-size: 13px;
+  padding: 8px 12px;
+  border-radius: 30px;
+  background: var(--paper);
+}
+
+.completed {
+  color: var(--green);
+  background: #e4f6cc;
+}
+
+.mini-action {
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 14px;
+  color: var(--green);
+}
+
+/* 9. Планшеты и небольшие ноутбуки */
+@media (max-width: 1080px) {
+  .account-email {
+    display: none;
+  }
+
+  .main-nav a {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+
+  .choice-grid:not(.goals) {
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  }
+
+  .field-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .topbar-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding-top: 10px;
+    gap: 8px;
+  }
+
+  .main-nav {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-bottom: 8px;
+  }
+
+  .account-email, .logout span {
+    display: block;
+  }
+
+  .account-email {
+    max-width: 180px;
+  }
+
+  .banner {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    min-height: 220px;
+  }
+
+  .banner-copy {
+    padding: 26px;
+  }
+
+  .banner-copy p {
+    font-size: 15px;
+  }
+
+  .sessions-grid, .goals, .progress-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .progress-overview {
+    gap: 26px;
+  }
+
+  .progress-stats div:first-child {
+    border: 0;
+  }
+
+  .workout-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+
+  .workout-card time {
+    grid-column: 1 / -1;
+  }
+
+  .empty-state {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .empty-state .button {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 820px) {
+  .auth-layout {
+    display: block;
+    max-width: 610px;
+    margin: auto;
+    padding: 12px;
+  }
+
+  .showcase {
+    --inset: 24px;
+    border-radius: 22px;
+    min-height: 0;
+    height: clamp(200px, 30svh, 300px);
+  }
+
+  .showcase .brand {
+    font-size: 25px;
+    top: 18px;
+  }
+
+  .slides {
+    padding: 0 20px 2px;
+  }
+
+  .slide-control {
+    width: 44px;
+    padding-block: 20px;
+  }
+
+  .slide-copy {
+    bottom: 50px;
+  }
+
+  .slide-title {
+    font-size: clamp(36px, 10.5vw, 52px);
+  }
+
+  .slide img {
+    object-position: 62% 17%;
+  }
+
+  .slide-training img {
+    object-position: 80% top;
+  }
+
+  .slide-progress img {
+    object-position: 22% 10%;
+  }
+
+  .slide-caption {
+    display: none;
+  }
+
+  .slide::after {
+    background: linear-gradient(90deg, #07160ef2, #07160e99 46%, transparent 82%);
+  }
+
+  .auth-panel {
+    padding: 30px 12px;
+  }
+
+  .form-card h1 {
+    font-size: clamp(27px, 8.6vw, 38px);
+  }
+
+  .form-card .muted, .form-links {
+    font-size: 14px;
+  }
+
+  .form-card .muted {
+    margin-top: 8px;
+  }
+
+  .stack-form {
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .input-box input, .stack-form .button {
+    min-height: 50px;
+    height: 50px;
+  }
+
+  .form-links {
+    margin-top: 22px;
+  }
+}
+
+/* 10. Телефон — одноколоночные страницы и меню из четырёх равных частей */
+@media (max-width: 620px) {
+  :root {
+    --gutter: 14px;
+    --radius: 19px;
+  }
+
+  .topbar .brand {
+    font-size: 25px;
+  }
+
+  .avatar {
+    width: 34px;
+    height: 34px;
+  }
+
+  .account-email {
+    display: none;
+  }
+
+  .main-nav {
+    gap: 2px;
+  }
+
+  .main-nav a {
+    flex-direction: column;
+    gap: 4px;
+    padding: 7px 0;
+    font-size: clamp(10px, 3vw, 12px);
+    line-height: 1.25;
+    border-radius: 11px;
+  }
+
+  .main-nav .icon {
+    width: 19px;
+    height: 19px;
+  }
+
+  .workspace .page-shell {
+    padding-block: 16px 40px;
+  }
+
+  .section-head {
+    gap: 6px 10px;
+    margin-block: 24px 12px;
+  }
+
+  .section-head h2 {
+    font-size: clamp(19px, 5.2vw, 23px);
+  }
+
+  .section-head .outline {
+    min-height: 44px;
+    padding: 10px;
+    gap: 6px;
+    font-size: 13px;
+  }
+
+  .text-link {
+    font-size: 13px;
+    gap: 4px;
+  }
+
+  .banner {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 18px;
+  }
+
+  .banner-photo {
+    grid-row: 1;
+    height: clamp(126px, 39vw, 195px);
+  }
+
+  .banner-photo::before {
+    display: none;
+  }
+
+  .banner-copy {
+    padding: 20px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    margin-bottom: 10px;
+  }
+
+  .banner-copy p {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+
+  .banner-copy .button {
+    margin-top: 16px;
+    width: 100%;
+  }
+
+  .sessions-grid, .questionnaire {
+    gap: 14px;
+  }
+
+  .questionnaire fieldset, .empty-state, .progress-overview {
+    padding: 18px;
+  }
+
+  .questionnaire legend {
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+
+  .field-grid label, .wide-label {
+    font-size: 13px;
+  }
+
+  .choice-grid:not(.goals) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .choice-grid {
+    gap: 8px;
+  }
+
+  .check-choice {
+    padding: 12px 9px;
+    gap: 7px;
+    min-height: 48px;
+    font-size: 14px;
+  }
+
+  .check-choice span {
+    overflow-wrap: anywhere;
+  }
+
+  .questionnaire > .button, .empty-state .button {
+    width: 100%;
+  }
+
+  .workout-card, .workout-details ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .workout-card {
+    padding: 18px;
+  }
+
+  .workout-card form, .workout-card .status {
+    grid-row: 4;
+    justify-self: stretch;
+    justify-content: center;
+  }
+
+  .workout-card .button {
+    width: 100%;
+  }
+
+  .workout-details {
+    grid-row: 3;
+  }
+
+  .history {
+    padding-inline: 14px;
+  }
+
+  .history-row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 3px 10px;
+  }
+
+  .history-icon, .history-row form, .history-row .status {
+    grid-row: 1 / 3;
+  }
+
+  .history-row form, .history-row .status {
+    grid-column: 3;
+  }
+
+  .history-row time {
+    grid-column: 2;
+    font-size: 13px;
+  }
+
+  .history-row b {
+    font-size: 14px;
+  }
+
+  .history-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .mini-action, .history-row .status {
+    font-size: 12px;
+    padding: 8px;
+  }
+
+  .progress-stats dt {
+    font-size: 12px;
+  }
+
+  .progress-stats dd {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 380px) {
+  .choice-grid:not(.goals), .field-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .history-icon {
+    display: none;
+  }
+
+  .history-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .history-row time {
+    grid-column: 1;
+  }
+
+  .history-row form, .history-row .status {
+    grid-column: 2;
+  }
+}
+
+/* На низком экране меню прокручивается вместе со страницей. */
+@media (max-height: 510px) {
+  .topbar {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+  }
+}

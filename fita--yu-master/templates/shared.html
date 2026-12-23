@@ -1,0 +1,56 @@
+{% from "icons.html" import icon %}
+
+{# В заголовках фото всегда занимает отдельную часть блока. #}
+{% macro banner(photo, subtitle, title, description) %}
+  <header class="banner">
+    <div class="banner-copy">
+      <div class="eyebrow">{{ subtitle }}</div>
+      <h1>{{ title }}</h1>
+      <p>{{ description }}</p>
+    </div>
+    <div class="banner-photo photo-{{ photo }}">
+      <img src="/images/fitai-{{ photo }}.webp" alt="" width="1536" height="1024">
+    </div>
+  </header>
+{% endmacro %}
+
+{% macro exercise_count(exercises) -%}
+  {% set count = exercises|length %}
+  {{ count }} {% if count == 1 %}упражнение{% elif 2 <= count <= 4 %}упражнения{% else %}упражнений{% endif %}
+{%- endmacro %}
+
+{# На главной можно отметить занятие сразу. На странице прогресса показываем только статус. #}
+{% macro history(workouts, can_complete=false) %}
+  <ul class="history surface">
+    {% for workout in workouts %}
+      <li class="history-row">
+        <span class="history-icon {% if workout.status == 'completed' %}completed{% endif %}">
+          {{ icon('check' if workout.status == 'completed' else 'calendar') }}
+        </span>
+        <b>{{ workout.title }}</b>
+        <time datetime="{{ workout.scheduled_date }}">{{ workout.scheduled_date }}</time>
+
+        {% if can_complete and workout.status == 'scheduled' %}
+          <form action="/workouts/{{ workout.id }}/complete" method="post">
+            <button class="mini-action" type="submit">Отметить</button>
+          </form>
+        {% elif workout.status == 'completed' %}
+          <span class="status completed">Готово</span>
+        {% else %}
+          <span class="status">В планах</span>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endmacro %}
+
+{% macro empty_schedule() %}
+  <section class="empty-state surface">
+    {{ icon('calendar') }}
+    <div>
+      <h2>Тренировок пока нет</h2>
+      <p>Заполни анкету, чтобы получить расписание на четыре недели.</p>
+    </div>
+    <a class="button primary" href="/questionnaire">Заполнить анкету {{ icon('arrow') }}</a>
+  </section>
+{% endmacro %}

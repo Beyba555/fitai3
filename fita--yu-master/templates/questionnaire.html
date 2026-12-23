@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% from "shared.html" import banner %}
+{% block title %}Анкета · FitAI{% endblock %}
+
+{% block content %}
+{{ banner("mobility", "Анкета", "Соберём план под тебя",
+          "Выбери цель и расскажи, где будешь заниматься. По ответам подберём упражнения и нагрузку.") }}
+
+{% if error %}
+  <div class="notice form-notice" role="alert">{{ error }}</div>
+{% endif %}
+
+{# Все четыре раздела анкеты отправляются одной формой. #}
+<form action="/questionnaire" method="post" class="questionnaire">
+  <fieldset>
+    <legend><span>01</span> Немного о тебе</legend>
+    <div class="field-grid">
+      <label>
+        Возраст
+        <input type="number" name="age" min="14" max="100" required>
+      </label>
+      <label>
+        Рост, см
+        <input type="number" name="height_cm" min="120" max="230" step="0.1" required>
+      </label>
+      <label>
+        Вес, кг
+        <input type="number" name="weight_kg" min="30" max="250" step="0.1" required>
+      </label>
+      <label>
+        Тренировок в неделю
+        <select name="sessions_per_week">
+          <option value="2">2 раза</option>
+          <option value="3">3 раза</option>
+          <option value="4">4 раза</option>
+        </select>
+      </label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend><span>02</span> Твоя цель</legend>
+    <div class="choice-grid goals">
+      {% for key, goal in goals.items() %}
+        <label class="choice">
+          <input type="radio" name="goal" value="{{ key }}" required>
+          <span>
+            <b>{{ goal.label }}</b>
+            <small>{{ goal.focus }}</small>
+          </span>
+        </label>
+      {% endfor %}
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend><span>03</span> Опыт и инвентарь</legend>
+    <label class="wide-label">
+      Опыт тренировок
+      <select name="experience">
+        <option value="beginner">Начинаю или возвращаюсь</option>
+        <option value="intermediate">Тренируюсь регулярно</option>
+      </select>
+    </label>
+    <p class="field-title">Что доступно? Можно выбрать несколько вариантов.</p>
+    <div class="choice-grid">
+      {% for key, label in equipment.items() %}
+        <label class="check-choice">
+          <input type="checkbox" name="equipment" value="{{ key }}">
+          <span>{{ label }}</span>
+        </label>
+      {% endfor %}
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend><span>04</span> Ограничения по здоровью</legend>
+    <p class="field-title">Отметь области, которые нужно учитывать при выборе нагрузки.</p>
+    <div class="choice-grid">
+      {% for key, label in injuries.items() %}
+        <label class="check-choice">
+          <input type="checkbox" name="injuries" value="{{ key }}">
+          <span>{{ label }}</span>
+        </label>
+      {% endfor %}
+    </div>
+    <label class="consent">
+      <input type="checkbox" name="consent" value="yes" required>
+      <span>Я согласен(на) на обработку ответов этой анкеты для подбора программы тренировок.</span>
+    </label>
+  </fieldset>
+
+  <button class="button primary" type="submit">
+    Создать программу {{ icon("arrow") }}
+  </button>
+</form>
+{% endblock %}

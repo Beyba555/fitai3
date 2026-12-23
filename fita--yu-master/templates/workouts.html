@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% from "shared.html" import banner, exercise_count, empty_schedule %}
+{% block title %}Тренировки · FitAI{% endblock %}
+
+{% block content %}
+  {{ banner("training", "Расписание на 4 недели", "Тренировки",
+            "Открой занятие, чтобы посмотреть упражнения. Завершённые тренировки появятся в прогрессе.") }}
+
+  {% if error %}
+    <div class="notice" role="alert">{{ error }}</div>
+  {% elif workouts %}
+    <div class="workouts-list">
+      {% for workout in workouts %}
+        {% if loop.changed(workout.week_number) %}
+          <h2>Неделя {{ workout.week_number }}</h2>
+        {% endif %}
+
+        <article class="workout-card surface">
+          <time datetime="{{ workout.scheduled_date }}">
+            {{ icon("calendar") }} {{ workout.scheduled_date }}
+          </time>
+          <h3>{{ workout.title }}</h3>
+
+          {% if workout.status == "scheduled" %}
+            <form action="/workouts/{{ workout.id }}/complete" method="post">
+              <button class="button primary" type="submit">
+                {{ icon('check') }} Отметить выполненной
+              </button>
+            </form>
+          {% else %}
+            <span class="status completed">{{ icon('check') }} Выполнена</span>
+          {% endif %}
+
+          {# Браузер сам раскрывает и сворачивает список упражнений. #}
+          <details class="workout-details">
+            <summary>{{ exercise_count(workout.exercises) }} · Техника и подходы</summary>
+            <ul>
+              {% for exercise in workout.exercises %}
+                <li>
+                  <b>{{ exercise.name }}</b>
+                  <span class="dose">{{ exercise.sets }} × {{ exercise.reps }} · отдых {{ exercise.rest }} сек</span>
+                  {% if exercise.description %}
+                    <p>{{ exercise.description }}</p>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          </details>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    {{ empty_schedule() }}
+  {% endif %}
+{% endblock %}

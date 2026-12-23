@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "shared.html" import banner, history, empty_schedule %}
+{% block title %}Прогресс · FitAI{% endblock %}
+
+{% block content %}
+  {{ banner("progress", "Статистика программы", "Твой прогресс",
+            "Здесь собраны все занятия из текущей программы. Отмечай выполненные в расписании.") }}
+
+  {% if error %}
+    <div class="notice" role="alert">{{ error }}</div>
+  {% elif workouts %}
+    {# Сервер считает процент выполненных тренировок. #}
+    <section class="progress-overview surface" aria-label="Статистика тренировок">
+      <div class="progress-score">
+        <strong>{{ percent }}%</strong>
+        <span>программы выполнено</span>
+        <progress value="{{ percent }}" max="100" aria-label="Выполнено">{{ percent }}%</progress>
+      </div>
+      <dl class="progress-stats">
+        <div>
+          <dt>Выполнено</dt>
+          <dd>{{ completed }}</dd>
+        </div>
+        <div>
+          <dt>Осталось</dt>
+          <dd>{{ total - completed }}</dd>
+        </div>
+        <div>
+          <dt>Всего</dt>
+          <dd>{{ total }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <div class="section-head">
+      <h2>История занятий</h2>
+      <a class="text-link" href="/workouts">Расписание {{ icon("arrow") }}</a>
+    </div>
+    {{ history(workouts) }}
+  {% else %}
+    {{ empty_schedule() }}
+  {% endif %}
+{% endblock %}

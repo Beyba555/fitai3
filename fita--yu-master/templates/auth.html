@@ -1,0 +1,78 @@
+{% extends "auth_base.html" %}
+
+{# Одна форма обслуживает три страницы. Значение mode передаёт сервер. #}
+{% set registration = mode == "register" %}
+{% set recovery = mode == "forgot" %}
+
+{% block title %}
+  {% if registration %}Регистрация{% elif recovery %}Сброс пароля{% else %}Войти{% endif %} · FitAI
+{% endblock %}
+
+{% block form %}
+  <div class="eyebrow">
+    {% if recovery %}Восстановление доступа{% else %}Личный кабинет{% endif %}
+  </div>
+  {% if registration %}
+    <h1>Создать аккаунт</h1>
+    <p class="muted">Сохраняй свой план и отмечай тренировки.</p>
+  {% elif recovery %}
+    <h1>Забыли пароль?</h1>
+    <p class="muted">Введи почту от аккаунта FitAI. Мы отправим ссылку для смены пароля.</p>
+  {% else %}
+    <h1>С возвращением!</h1>
+    <p class="muted">Войди, чтобы открыть свой план тренировок.</p>
+  {% endif %}
+
+  {% if error %}
+    <div class="notice" role="alert">{{ error }}</div>
+  {% endif %}
+
+  <form action="{{ '/forgot-password' if recovery else '/auth' }}" method="post" class="stack-form">
+    <label>
+      Электронная почта
+      <span class="input-box">
+        {{ icon("email") }}
+        <input type="email" name="email" placeholder="name@example.com" autocomplete="email" required>
+      </span>
+    </label>
+
+    {% if not recovery %}
+      <input type="hidden" name="mode" value="{{ mode }}">
+      <div>
+        <div class="label-row">
+          <label for="password">Пароль</label>
+          {% if not registration %}
+            <a href="/forgot-password">Забыли пароль?</a>
+          {% endif %}
+        </div>
+        <div class="input-box">
+          {{ icon("lock") }}
+          <input
+            id="password"
+            type="password"
+            name="password"
+            minlength="8"
+            placeholder="{{ 'Минимум 8 символов' if registration else 'Введи пароль' }}"
+            autocomplete="{{ 'new-password' if registration else 'current-password' }}"
+            required
+          >
+        </div>
+      </div>
+    {% endif %}
+
+    <button class="button primary" type="submit">
+      {% if recovery %}Отправить ссылку{% elif registration %}Создать аккаунт{% else %}Войти{% endif %}
+      {{ icon("arrow") }}
+    </button>
+  </form>
+
+  <div class="form-links">
+    {% if registration %}
+      Уже есть аккаунт? <a href="/">Войти</a>
+    {% elif recovery %}
+      <a href="/">Вернуться ко входу</a>
+    {% else %}
+      Нет аккаунта? <a href="/register">Зарегистрироваться</a>
+    {% endif %}
+  </div>
+{% endblock %}
